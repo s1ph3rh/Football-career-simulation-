@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Football Career Simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial; background: #111; color: #fff; padding: 20px; }
+    .choice-button {
+      background: #28a745;
+      color: white;
+      padding: 10px;
+      border: none;
+      margin: 10px 0;
+      display: block;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+    .stats {
+      background: #222;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>⚽ Football Career Simulator</h1>
+  <div id="game">
+    <p>You are 13 years old and ready to join a football academy.</p>
+    <p>What's your name?</p>
+    <input type="text" id="playerName" placeholder="Enter your name" />
+    <button class="choice-button" onclick="startGame()">Begin Career</button>
+  </div>
+
+  <script>
+    let player = {
+      name: "",
+      age: 13,
+      club: "",
+      skill: 40,
+      stamina: 40,
+      reputation: 5
+    };
+
+    function updateStats() {
+      return `
+        <div class="stats">
+          <p><strong>Age:</strong> ${player.age}</p>
+          <p><strong>Academy:</strong> ${player.club}</p>
+          <p><strong>Skill:</strong> ${player.skill}</p>
+          <p><strong>Stamina:</strong> ${player.stamina}</p>
+          <p><strong>Reputation:</strong> ${player.reputation}</p>
+        </div>
+      `;
+    }
+
+    function startGame() {
+      const name = document.getElementById('playerName').value;
+      if (!name) {
+        alert("Please enter your name.");
+        return;
+      }
+      player.name = name;
+      document.getElementById('game').innerHTML = `
+        <p>Welcome, <strong>${player.name}</strong>!</p>
+        <p>Choose a real football academy to join:</p>
+        <button class="choice-button" onclick="chooseAcademy('La Masia (Barcelona)')">La Masia (Barcelona)</button>
+        <button class="choice-button" onclick="chooseAcademy('Ajax Youth Academy')">Ajax Youth Academy</button>
+        <button class="choice-button" onclick="chooseAcademy('PSG Academy')">PSG Academy</button>
+        <button class="choice-button" onclick="chooseAcademy('Chelsea Youth')">Chelsea Youth</button>
+      `;
+    }
+
+    function chooseAcademy(club) {
+      player.club = club;
+      document.getElementById('game').innerHTML = `
+        <p><strong>${player.name}</strong>, you’ve joined <strong>${club}</strong>.</p>
+        <p>You train with young stars and meet legends like Messi, Mbappé, or De Jong.</p>
+        <p>What do you want to do next?</p>
+        <button class="choice-button" onclick="train()">Train Hard</button>
+        <button class="choice-button" onclick="rest()">Rest and Recover</button>
+        ${updateStats()}
+      `;
+    }
+
+    function train() {
+      player.skill += 8;
+      player.stamina -= 5;
+      matchDay();
+    }
+
+    function rest() {
+      player.stamina += 8;
+      player.reputation -= 2;
+      matchDay();
+    }
+
+    function matchDay() {
+      player.age++;
+      let performance = player.skill + Math.floor(Math.random() * 20);
+      let commentary = "";
+
+      if (performance > 70) {
+        commentary = "You dominated your youth match and scored twice! 👏";
+        player.reputation += 10;
+      } else if (performance > 50) {
+        commentary = "Solid performance with one assist. 👍";
+        player.reputation += 5;
+      } else {
+        commentary = "You struggled today. Coach says you need to focus. 😓";
+        player.reputation -= 5;
+      }
+
+      if (Math.random() < 0.2) {
+        commentary += " 🔥 Mbappé visited training and noticed your talent!";
+        player.reputation += 7;
+      }
+
+      document.getElementById('game').innerHTML = `
+        <p><strong>Season Result (Age ${player.age}):</strong></p>
+        <p>${commentary}</p>
+        <p>What next?</p>
+        <button class="choice-button" onclick="nextSeason()">Next Season</button>
+        <button class="choice-button" onclick="switchAcademy()">Switch Academy</button>
+        ${updateStats()}
+      `;
+    }
+
+    function nextSeason() {
+      document.getElementById('game').innerHTML = `
+        <p>New season begins at age ${player.age}. What’s your plan?</p>
+        <button class="choice-button" onclick="train()">Train Hard</button>
+        <button class="choice-button" onclick="rest()">Rest and Recover</button>
+        ${updateStats()}
+      `;
+    }
+
+    function switchAcademy() {
+      player.reputation -= 5;
+      document.getElementById('game').innerHTML = `
+        <p>You request a switch. Choose a new academy:</p>
+        <button class="choice-button" onclick="chooseAcademy('La Masia (Barcelona)')">La Masia (Barcelona)</button>
+        <button class="choice-button" onclick="chooseAcademy('Ajax Youth Academy')">Ajax Youth Academy</button>
+        <button class="choice-button" onclick="chooseAcademy('PSG Academy')">PSG Academy</button>
+        <button class="choice-button" onclick="chooseAcademy('Chelsea Youth')">Chelsea Youth</button>
+        ${updateStats()}
+      `;
+    }
+  </script>
+
+</body>
+</html>
